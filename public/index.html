@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f5e66">
+<title>QER3A TAG · القرعة</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<section id="menu" class="screen">
+  <h1>QER3A <span>TAG</span></h1>
+  <p class="ar" dir="rtl">القرعة</p>
+  <input id="name" maxlength="14" placeholder="Your name" autocomplete="nickname">
+  <button id="btn-play" class="big">▶ Play</button>
+  <div class="grid">
+    <button id="btn-quick">⚡ Quick Match</button>
+    <button id="btn-create">🏠 Create Room</button>
+    <button id="btn-join">🔑 Join Room</button>
+    <button id="btn-practice">🤖 Practice</button>
+    <button id="btn-settings" class="wide">⚙️ Settings</button>
+  </div>
+  <p id="stats" class="muted"></p>
+  <p class="muted">Catch a player with the bottle to pass it on. Don't hold it when time runs out!</p>
+</section>
+
+<section id="join" class="screen" hidden>
+  <h2>Join a room</h2>
+  <input id="join-name" maxlength="14" placeholder="Your name" autocomplete="nickname">
+  <input id="code" maxlength="6" placeholder="6-letter code" autocapitalize="characters" autocomplete="off">
+  <button id="btn-join-go" class="big">Join</button>
+  <button class="back">Back</button>
+</section>
+
+<section id="practice" class="screen" hidden>
+  <h2>Practice vs AI</h2>
+  <label>Map <select id="p-map"></select></label>
+  <label>Bots <select id="p-bots"><option>1</option><option>3</option><option selected>5</option><option>7</option><option>11</option></select></label>
+  <label>Round <select id="p-duration"><option value="60">1 min</option><option value="180" selected>3 min</option><option value="300">5 min</option></select></label>
+  <label>Speed <select id="p-speed"><option>slow</option><option selected>normal</option><option>fast</option></select></label>
+  <button id="btn-practice-go" class="big">Start</button>
+  <button class="back">Back</button>
+</section>
+
+<section id="settings" class="screen" hidden>
+  <h2>Settings</h2>
+  <label>Sound effects <input type="checkbox" id="s-sfx"></label>
+  <label>Music <input type="checkbox" id="s-music"></label>
+  <button class="back">Back</button>
+</section>
+
+<section id="lobby" class="screen" hidden>
+  <h2>Room <b id="l-code"></b></h2>
+  <button id="btn-invite">🔗 Invite friends</button>
+  <ul id="l-players"></ul>
+  <div id="l-settings">
+    <label>Map <select id="l-map"></select></label>
+    <label>Round <select id="l-duration"><option value="60">1 min</option><option value="120">2 min</option><option value="180">3 min</option><option value="300">5 min</option></select></label>
+    <label>Max players <select id="l-max"></select></label>
+    <label>Speed <select id="l-speed"><option>slow</option><option>normal</option><option>fast</option></select></label>
+    <label>Public room <input type="checkbox" id="l-public"></label>
+  </div>
+  <p id="l-status" class="muted"></p>
+  <button id="btn-start" class="big">Start game</button>
+  <button id="btn-leave">Leave room</button>
+</section>
+
+<div id="hud" hidden>
+  <div id="top">
+    <div id="count"></div><div id="timer"></div><button id="btn-pause" aria-label="Pause">⏸</button>
+  </div>
+  <div id="banner"></div>
+  <canvas id="minimap" width="130" height="130"></canvas>
+  <div id="joystick"><i></i></div>
+  <button id="btn-sprint">SPRINT<span id="stamina"></span></button>
+  <div id="big"></div>
+</div>
+
+<section id="pause" class="screen" hidden>
+  <h2>Paused</h2>
+  <p id="pause-note" class="muted"></p>
+  <button id="btn-resume" class="big">Resume</button>
+  <label>Sound effects <input type="checkbox" id="m-sfx"></label>
+  <label>Music <input type="checkbox" id="m-music"></label>
+  <button id="btn-quit">Quit to menu</button>
+</section>
+
+<section id="results" class="screen" hidden>
+  <h2 id="r-title"></h2>
+  <p id="r-sub" class="muted"></p>
+  <table><thead><tr><th>#</th><th>Player</th><th>Held</th><th>Hits</th><th>Time held</th></tr></thead><tbody id="r-body"></tbody></table>
+  <button id="btn-again" class="big">Play Again</button>
+  <button id="btn-lobby">Return to Lobby</button>
+</section>
+
+<div id="toast" role="status" hidden></div>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
